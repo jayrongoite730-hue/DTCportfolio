@@ -1,5 +1,9 @@
 import type { Config } from "tailwindcss";
 
+function themeColor(varName: string) {
+  return `rgb(var(${varName}) / <alpha-value>)`;
+}
+
 const config: Config = {
   darkMode: ["class"],
   content: [
@@ -10,15 +14,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: "#0a0a0b",
-        surface: "#121214",
-        "surface-2": "#1b1b1e",
-        wine: "#2b0407",
-        ink: "#f5f4f0",
-        muted: "#a3a1a0",
-        "muted-2": "#8a8886",
-        line: "rgba(245,244,240,0.09)",
-        "line-strong": "rgba(245,244,240,0.16)",
+        canvas: themeColor("--color-canvas"),
+        surface: themeColor("--color-surface"),
+        "surface-2": themeColor("--color-surface-2"),
+        wine: themeColor("--color-wine"),
+        ink: themeColor("--color-ink"),
+        muted: themeColor("--color-muted"),
+        "muted-2": themeColor("--color-muted-2"),
+        line: "rgb(var(--color-ink) / 0.09)",
+        "line-strong": "rgb(var(--color-ink) / 0.16)",
+        "on-accent": themeColor("--color-on-accent"),
         accent: {
           DEFAULT: "#e8283f",
           // Darker shade for solid-fill buttons — #e8283f only hits 3.97:1
@@ -45,6 +50,13 @@ const config: Config = {
           "0%": { opacity: "0", transform: "translateY(14px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+      },
+      animation: {
+        marquee: "marquee 28s linear infinite",
       },
     },
   },

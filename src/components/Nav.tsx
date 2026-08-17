@@ -1,6 +1,7 @@
 "use client";
 
 import { site } from "@/data/site";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const links = [
   { label: "Work", href: "#work" },
@@ -31,14 +32,17 @@ export function Nav() {
           ))}
         </div>
 
-        <a
-          href={site.hero.primaryCta.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="focus-ring rounded-full border border-line-strong px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent sm:px-5"
-        >
-          Book a call
-        </a>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <a
+            href={site.hero.primaryCta.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="focus-ring rounded-full border border-line-strong px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent sm:px-5"
+          >
+            Book a call
+          </a>
+        </div>
       </nav>
     </header>
   );

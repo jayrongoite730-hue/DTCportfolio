@@ -48,6 +48,10 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before paint to apply a saved theme choice — avoids a flash of the
+// wrong theme on load. Site defaults to dark; light is opt-in only.
+const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -55,6 +59,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-canvas">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} bg-canvas font-sans text-ink antialiased`}
       >

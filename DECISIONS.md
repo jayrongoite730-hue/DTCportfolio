@@ -16,16 +16,23 @@ live as-is.
 
 ## Made on your behalf — please review
 
+- **Contact section headline/subhead/badge copy** (`src/components/Contact.tsx`):
+  "Let's make your next ad the one that converts," plus the supporting line
+  and the "30-min call, free" session descriptor. Written to match the rest
+  of the site's voice — worth a read before it goes live, same as the About
+  bio.
 - **About bio & positioning line** (`src/data/site.ts` → `about`): rewritten
   from your rough draft into three short paragraphs plus a one-line
   positioning statement. Read it and tell me if the voice is off.
 - **How I Work copy** (`src/data/site.ts` → `howIWork.steps`): you approved
   including the section but not specific wording — I wrote default copy for
   Brief/Cut/Iterate. Worth a read-through.
-- **Tools shown as a grouped text list, not logo images.** No licensed brand
-  assets were supplied, and using third-party tool logos without rights is a
-  trademark risk — a clean typographic grid (grouped: Edit / AI Voice &
-  Avatars / AI Video / AI Image) sidesteps that entirely.
+- **Tools shown as an auto-scrolling pill marquee with generic category icons,
+  not real logo images.** No licensed brand assets were supplied, and using
+  third-party tool logos without rights is a trademark risk — each pill gets
+  a simple colored glyph by category (Edit / AI Voice / AI Video / AI Image)
+  instead of the actual HeyGen/Midjourney/etc. logos. Pauses on hover, and
+  freezes (no jump) under `prefers-reduced-motion`.
 - **Video hosting: YouTube, not Cloudflare Stream/Vimeo.** You gave 5 YouTube
   links and no raw files, so the site uses YouTube's thumbnail CDN for
   posters and `youtube-nocookie.com` embeds for hover-preview and the
@@ -51,6 +58,28 @@ live as-is.
   sparingly — the "Conversions do." headline flourish and the numbered
   How I Work steps. This is the one deliberate "restrained luxury" touch;
   everything else is plain Geist.
+- **Hero redesigned to a split layout** (headline/subhead/CTAs left, your
+  headshot right on desktop; stacks text-first on mobile) per your reference
+  screenshot. Kept our Signal Red dark/red identity rather than copying that
+  reference's literal black-and-white styling — that's someone else's brand,
+  only the layout pattern was borrowed.
+- **Light theme added as an explicit toggle** (sun/moon button in the nav,
+  top-right), not an automatic OS-preference switch — the brief calls for
+  dark by default, so light only activates when a visitor clicks it. Choice
+  persists across visits via `localStorage`, with a tiny inline script in
+  `layout.tsx` that applies it before first paint (no flash of the wrong
+  theme). Every color in the palette is now a CSS variable that swaps
+  per-theme (`src/app/globals.css`); the accent red itself doesn't change
+  between themes, only the neutrals do.
+- **Contact section redesigned to a dark two-column panel** (copy + contact
+  rows left, embedded Calendly calendar right) matching your reference,
+  with an embedded booking widget instead of only a link-out button. Made
+  this one panel *always* dark regardless of the site-wide theme toggle
+  (via a `.theme-dark-forced` CSS class) — it reads as a deliberate closing
+  contrast block either way, the same way your reference used it. All the
+  copy in this section (eyebrow badge, headline, subhead, "Discovery
+  session" row) is mine, as you asked — flagged below with everything else
+  worth a read-through.
 
 ## BLOCKING — needs your confirmation before publish
 
@@ -95,6 +124,13 @@ live as-is.
   assumed vertical/9:16. I never saw the actual footage — if any of these
   guesses are wrong, the card/lightbox aspect ratio will look off until
   `orientation` is corrected in `videos.ts`.
+- **Could not visually confirm the embedded Calendly widget renders**, same
+  root cause as the YouTube note above — this sandbox blocks `calendly.com`
+  outright. The iframe URL is standard (`{your-calendly-link}?embed_domain=
+  jaydtcportfolio.online&embed_type=Inline`), and Calendly's inline embed
+  format is well-documented, but I'd load the live Contact section once
+  after deploy to make sure the calendar actually shows up instead of a
+  blank box.
 - **OG/link-preview image** (`src/app/opengraph-image.tsx`) is a generated
   typographic card (dark background, headline, no photo) — I didn't use your
   headshot because its 3:4 portrait crop doesn't map cleanly onto the

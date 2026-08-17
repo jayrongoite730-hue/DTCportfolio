@@ -31,10 +31,20 @@ component code:
 | `src/data/site.ts` | Hero copy, About bio, How I Work steps, availability line, contact info (email/Calendly/WhatsApp/socials), social-proof stats/clients |
 | `src/data/videos.ts` | The Selected Work grid — see below |
 | `src/data/experience.ts` | The Experience timeline |
-| `src/data/tools.ts` | The Tools grid, grouped by category |
+| `src/data/tools.ts` | The scrolling Tools marquee — add `{ name, category }` entries; `category` must be one of `Edit`/`AI Voice`/`AI Video`/`AI Image`, each with its own icon/color |
 
-The headshot is `public/images/jay-headshot.jpg` — replace the file (keep the
-same name) to swap it, or update the path in `src/components/About.tsx`.
+The headshot is `public/images/jay-headshot.jpg`, used in both the Hero and
+About sections — replace the file (keep the same name) to swap it everywhere.
+
+### Theme (dark default, light opt-in)
+
+The site defaults to dark; visitors can switch to light via the toggle in the
+nav (`src/components/ThemeToggle.tsx`). Colors are CSS variables in
+`src/app/globals.css` (`:root` = dark, `:root[data-theme="light"]` =
+overrides) — add or adjust a color there and in `tailwind.config.ts`, not as
+a one-off hex value in a component. The Contact section is a deliberate
+exception: it always renders dark regardless of the toggle (`.theme-dark-forced`
+in `globals.css`), as a fixed closing contrast panel.
 
 ### Add a new video sample
 

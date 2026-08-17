@@ -3,12 +3,34 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0a0b;
-  --foreground: #f5f4f0;
+  --color-canvas: 10 10 11;
+  --color-surface: 18 18 20;
+  --color-surface-2: 27 27 30;
+  --color-wine: 43 4 7;
+  --color-ink: 245 244 240;
+  --color-muted: 163 161 160;
+  --color-muted-2: 138 136 134;
+  /* Fixed near-white — text drawn on solid accent-red buttons/backgrounds.
+     Deliberately does NOT flip with theme: white-on-accent passes contrast
+     in both modes, near-black-on-accent would fail it (verified ~3.45:1). */
+  --color-on-accent: 245 244 240;
 }
 
+:root[data-theme="light"] {
+  --color-canvas: 250 249 247;
+  --color-surface: 241 239 236;
+  --color-surface-2: 232 228 223;
+  --color-wine: 243 218 221;
+  --color-ink: 21 17 15;
+  --color-muted: 107 103 100;
+  --color-muted-2: 146 141 137;
+}
+
+/* No prefers-color-scheme auto-switch on purpose — the brand default is
+   dark regardless of OS setting; light mode is opt-in only via the toggle. */
+
 * {
-  scrollbar-color: rgba(245, 244, 240, 0.25) transparent;
+  scrollbar-color: rgb(var(--color-ink) / 0.25) transparent;
 }
 
 html {
@@ -16,10 +38,11 @@ html {
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
+  color: rgb(var(--color-ink));
+  background: rgb(var(--color-canvas));
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -55,5 +78,26 @@ body {
 
   .focus-ring {
     @apply outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  .animate-marquee {
+    animation: marquee 28s linear infinite;
+  }
+
+  .marquee-track:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+
+  /* Forces the dark palette regardless of the active theme toggle — used
+     for the closing Contact panel, which is a deliberate fixed-dark
+     contrast block rather than a theme-reactive section. */
+  .theme-dark-forced {
+    --color-canvas: 10 10 11;
+    --color-surface: 18 18 20;
+    --color-surface-2: 27 27 30;
+    --color-wine: 43 4 7;
+    --color-ink: 245 244 240;
+    --color-muted: 163 161 160;
+    --color-muted-2: 138 136 134;
   }
 }
